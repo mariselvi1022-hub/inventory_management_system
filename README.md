@@ -1,14 +1,29 @@
-# Inventory & Stock Management System (Python + MySQL)
+# Inventory Management System
 
-A two-layer console-based **Inventory & Stock Management System** built with **Python** and **MySQL**. Python handles CLI interaction, input validation, business rules, and object modeling, while MySQL manages relational storage, referential integrity, atomic transactions, and analytical reporting.
+A Python command-line application backed by MySQL for managing product catalogs, tracking real-time stock levels, and monitoring low-stock thresholds using Object-Oriented Programming (OOP).
 
----
+## Features
 
-## Project Architecture
+- **Product & Supplier CRUD:** Add, view, update, and remove products and supplier records.
+- **Stock Level Tracking:** Record incoming restocks and outgoing stock movements with audit logging.
+- **Low-Stock Threshold Monitoring:** Automatically flags items falling below minimum stock levels for timely replenishment.
+- **Database Integrity & Security:** Uses parameterized SQL queries to prevent SQL injection, explicit transaction management (`commit`/`rollback`), and exception handling.
+
+## Tech Stack
+
+- **Language:** Python 3.10+
+- **Database:** MySQL 8.0
+- **Database Connector:** `mysql-connector-python`
+- **Design:** Object-Oriented Programming (OOP)
+
+## Project Structure
 
 ```text
-inventory_management_system/
-├── models.py     # Domain classes (Product, Sale) & custom exceptions
-├── database.py   # MySQL connection, DDL table creation, atomic purchase/sale transactions
-├── reports.py    # Analytical SQL queries (CASE, INNER JOIN, GROUP BY, RANK() OVER)
-└── main.py       # Interactive CLI menu loop (match-case) & error handling
+inventorysystem/
+│
+├── main.py          # CLI menu and user interaction workflows
+├── models.py        # OOP classes and business logic for products/suppliers
+├── database.py      # MySQL connection setup, table initialization, and SQL helpers
+├── reports.py       # Low-stock alerts and inventory summary reports
+├── README.md
+└── .gitignore
